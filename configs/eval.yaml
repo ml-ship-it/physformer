@@ -1,0 +1,46 @@
+seed: 42
+device: cuda
+mixed_precision: true
+output_dir: ./outputs/physformer_release
+
+data:
+  csv_path: ./data/labels/train_points.csv
+  tiff_paths:
+    - ./data/imagery/scene_01.tif
+  columns:
+    depth: Depth
+    proj_x: X_3N
+    proj_y: Y_3N
+  num_bands: 12
+  base_span: 7
+  scale_factors: [1, 2, 4]
+  split: [0.6, 0.3, 0.1]
+  batch_size: 128
+  workers: 0
+
+model:
+  embed_dim: 72
+  depths: [3, 5, 8, 3]
+  num_heads: [3, 6, 12, 24]
+  local_stages: [false, false, false, false]
+  downsamples: [true, true, true, false]
+  patch_mode: overlapping
+  merging_mode: conv3_2
+  use_stage_cpe: false
+  use_block_cpe: true
+
+optimizer:
+  lr: 0.00015
+  betas: [0.9, 0.999]
+  weight_decay: 0.05
+  min_lr: 1.0e-7
+
+train:
+  num_epochs: 25
+  warmup_epochs: 5
+  patience: 20
+  grad_clip: 2.0
+  log_loss_alpha: 0.5
+
+evaluation:
+  checkpoint: ./outputs/physformer_release/checkpoints/best.pth

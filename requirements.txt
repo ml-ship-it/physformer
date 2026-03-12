@@ -1,0 +1,8 @@
+numpy
+pandas
+tqdm
+PyYAML
+torch
+torchvision
+timm
+GDAL
